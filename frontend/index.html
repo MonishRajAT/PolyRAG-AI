@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PolyRAG AI — Understand your documents. In any language.</title>
+<meta name="description" content="Upload PDF, TXT, or DOCX documents and ask questions about them in English, Hindi, Kannada, Tamil, Telugu, or Malayalam. Answers are grounded only in your own documents, with sources cited." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#composerInput">Skip to chat input</a>
+
+<div class="app">
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <div class="brand-text">
+          <span class="brand-name">PolyRAG&nbsp;AI</span>
+          <span class="brand-tagline">Multilingual document intelligence</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Sections">
+      <button class="nav-item is-active" id="navChat" data-view="chat" aria-current="page" type="button">
+        <i data-lucide="message-square-plus"></i>
+        <span>New chat</span>
+      </button>
+      <button class="nav-item" id="navDocuments" data-view="documents" type="button">
+        <i data-lucide="folder-open"></i>
+        <span>Documents</span>
+        <span class="nav-badge" id="docCountBadge" hidden>0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-section">
+      <span class="sidebar-section-label">Workspace</span>
+      <div class="workspace-item">
+        <i data-lucide="message-circle"></i>
+        <span id="workspaceConversationLabel">Current conversation</span>
+      </div>
+    </div>
+
+    <div class="sidebar-about">
+      <p><strong>What this is —</strong> upload a document, then ask questions about it in your own language. Answers come only from what you've uploaded, with the source and page cited.</p>
+    </div>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-bottom">
+      <div class="status-row" id="statusRow" role="status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Checking system status…</span>
+      </div>
+      <button class="sidebar-footer-item" id="settingsBtn" type="button">
+        <i data-lucide="settings-2"></i>
+        <span>Settings</span>
+      </button>
+      <div class="user-placeholder">
+        <span class="user-avatar" aria-hidden="true">U</span>
+        <div class="user-meta">
+          <span class="user-name">Guest workspace</span>
+          <span class="user-sub">Local session</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="workspace">
+
+    <header class="workspace-header">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar" type="button">
+        <i data-lucide="panel-left"></i>
+      </button>
+
+      <div class="header-title">
+        <h1 id="headerTitle">Document Intelligence</h1>
+        <p id="headerSubtitle">Ask questions across your documents in your language.</p>
+      </div>
+
+      <div class="header-right">
+        <span class="language-pill" id="headerLanguageIndicator" hidden></span>
+      </div>
+    </header>
+
+    <!-- CHAT VIEW -->
+    <section class="view" id="chatView" aria-label="Chat">
+      <div class="chat-scroll" id="chatScroll">
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-state-inner">
+
+            <span class="empty-mark" aria-hidden="true">P</span>
+            <h2>Your documents, understood.</h2>
+            <p class="empty-lede">
+              PolyRAG AI reads what you upload — PDFs, text files, or Word documents, even scanned
+              pages — and lets you ask questions about them in plain language. Every answer is
+              grounded in your own material and cited by source and page, never invented.
+            </p>
+
+            <div class="feature-row" aria-label="What PolyRAG AI offers">
+              <div class="feature-chip">
+                <i data-lucide="languages"></i>
+                <span>Ask in English, Hindi, Kannada, Tamil, Telugu, or Malayalam</span>
+              </div>
+              <div class="feature-chip">
+                <i data-lucide="scan-text"></i>
+                <span>Automatic OCR for scanned or image-based PDFs</span>
+              </div>
+              <div class="feature-chip">
+                <i data-lucide="badge-check"></i>
+                <span>Answers grounded only in your uploaded sources</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="emptyUploadBtn" type="button">
+              <i data-lucide="upload"></i>
+              Upload a document to begin
+            </button>
+
+            <div class="example-section">
+              <span class="example-label">Or try an example question</span>
+              <div class="example-grid" id="exampleGrid">
+                <button class="example-card" type="button" data-example="What are the key findings?">
+                  <i data-lucide="sparkles"></i>
+                  <span>What are the key findings?</span>
+                </button>
+                <button class="example-card" type="button" data-example="Summarize this document.">
+                  <i data-lucide="align-left"></i>
+                  <span>Summarize this document.</span>
+                </button>
+                <button class="example-card" type="button" data-example="What are the main recommendations?">
+                  <i data-lucide="list-checks"></i>
+                  <span>What are the main recommendations?</span>
+                </button>
+                <button class="example-card" type="button" data-example="Explain this in simple terms.">
+                  <i data-lucide="lightbulb"></i>
+                  <span>Explain this in simple terms.</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="messages" id="messages" hidden></div>
+
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="composerForm">
+          <label for="composerInput" class="sr-only">Ask a question about your documents</label>
+          <textarea
+            id="composerInput"
+            class="composer-input"
+            placeholder="Ask anything about your documents…"
+            rows="1"
+            maxlength="1000"
+            aria-describedby="charCount"
+          ></textarea>
+          <button type="submit" class="composer-send" id="sendBtn" aria-label="Send message" disabled>
+            <i data-lucide="arrow-up"></i>
+          </button>
+        </form>
+        <div class="composer-meta">
+          <span class="composer-hint">Enter to send · Shift + Enter for a new line</span>
+          <span class="char-count" id="charCount">0 / 1000</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTS VIEW -->
+    <section class="view" id="documentsView" hidden aria-label="Documents">
+      <div class="documents-scroll">
+        <div class="documents-container">
+
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Upload a document"
+          >
+            <div class="dropzone-inner" id="dropzoneInner">
+              <i data-lucide="upload-cloud" class="dropzone-icon"></i>
+              <p class="dropzone-title">Drop your document here</p>
+              <p class="dropzone-sub">PDF, TXT, or DOCX · Max 10 MB</p>
+              <button class="btn btn-secondary" id="browseBtn" type="button">Browse files</button>
+            </div>
+
+            <div class="dropzone-progress" id="dropzoneProgress" hidden>
+              <div class="progress-spinner" aria-hidden="true"></div>
+              <p class="progress-label" id="progressLabel">Uploading…</p>
+              <p class="progress-file" id="progressFileName"></p>
+            </div>
+          </div>
+
+          <input type="file" id="fileInput" accept=".pdf,.txt,.docx" hidden />
+
+          <div class="documents-list-wrap">
+            <div class="documents-list-header">
+              <h2>Your documents</h2>
+              <span class="documents-count" id="documentsCount"></span>
+            </div>
+
+            <div class="documents-list" id="documentsList"></div>
+
+            <div class="documents-empty" id="documentsEmpty" hidden>
+              <i data-lucide="file-stack"></i>
+              <p class="documents-empty-title">No documents yet</p>
+              <p class="documents-empty-sub">Upload your first document to start asking questions.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Delete confirmation modal -->
+<div class="modal-overlay" id="deleteModalOverlay" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="deleteModalTitle" aria-describedby="deleteModalBody">
+    <h2 id="deleteModalTitle">Delete document?</h2>
+    <p id="deleteModalBody">This will permanently remove <strong id="deleteModalFilename">this document</strong> and its indexed content. This can't be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="deleteCancelBtn" type="button">Cancel</button>
+      <button class="btn btn-danger" id="deleteConfirmBtn" type="button">Delete document</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
