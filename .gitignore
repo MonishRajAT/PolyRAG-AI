@@ -1,0 +1,40 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ChromaDB / vector database
+chroma_db/
+chroma/
+vectorstore/
+
+# Uploaded documents
+uploads/
+data/uploads/
+
+# Generated files
+*.log
+
+# Tesseract / temporary files
+*.tmp
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
